@@ -1,0 +1,46 @@
+@page "/cosecha"
+@attribute [Authorize(Roles = RoleNames.TodosAutorizacion)]
+@using GuarinoApp.Application.Modules.Cosecha.Dtos
+@using GuarinoApp.Application.Modules.Cosecha.Queries.GetCosechaDashboard
+@using MediatR
+@using MudBlazor
+@inject IMediator Mediator
+<PageTitle>Gestión de Cosecha</PageTitle>
+<div class="container-fluid p-4">
+    <div class="d-flex flex-wrap justify-space-between align-center mb-4">
+        <div><h2>Gestión inteligente de cosecha</h2><MudText Typo="Typo.body2">Planificación por lote, avance real y seguimiento satelital / drones</MudText></div>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Cargar">Actualizar</MudButton>
+    </div>
+    <MudAlert Severity="Severity.Info" Dense="true" Class="mb-4">Las observaciones remotas se muestran únicamente cuando están validadas. La IA prioriza y explica; no sustituye el criterio del responsable agronómico.</MudAlert>
+    @if (_cargando) { <MudProgressLinear Indeterminate="true" /> }
+    else if (_error is not null) { <MudAlert Severity="Severity.Error">@_error</MudAlert> }
+    else if (_rows.Count == 0) { <MudAlert Severity="Severity.Normal">Todavía no hay planes de cosecha. Primero deben existir lotes con variedad, quinta y campaña registrados.</MudAlert> }
+    else
+    {
+        <MudTable Items="_rows" Dense="true" Hover="true" Striped="true">
+            <HeaderContent><MudTh>Lote / Quinta</MudTh><MudTh>Variedad</MudTh><MudTh>Campaña</MudTh><MudTh>Ventana estimada</MudTh><MudTh>Plan (kg)</MudTh><MudTh>Real (kg)</MudTh><MudTh>Avance</MudTh><MudTh>NDVI validado</MudTh><MudTh>Estado</MudTh></HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="Lote / Quinta"><b>@context.CodigoLote</b><br />@context.Quinta</MudTd>
+                <MudTd DataLabel="Variedad">@context.Variedad</MudTd><MudTd DataLabel="Campaña">@context.Campania</MudTd>
+                <MudTd DataLabel="Ventana">@context.FechaInicioEstimada?.ToString("dd/MM/yy") - @context.FechaFinEstimada?.ToString("dd/MM/yy")</MudTd>
+                <MudTd DataLabel="Plan">@context.KilosPlanificados.ToString("N0")</MudTd><MudTd DataLabel="Real">@context.KilosCosechados.ToString("N0")</MudTd>
+                <MudTd DataLabel="Avance"><MudProgressLinear Value="@((double)context.AvancePorcentaje)" Color="Color.Success" />@context.AvancePorcentaje.ToString("N1")%</MudTd>
+                <MudTd DataLabel="NDVI">@(context.UltimoNdvi?.ToString("0.000") ?? "Sin dato")</MudTd>
+                <MudTd DataLabel="Estado">@context.EstadoPlan<br /><MudText Typo="Typo.caption">@context.DiagnosticoTeledeteccion</MudText></MudTd>
+            </RowTemplate>
+        </MudTable>
+    }
+</div>
+@code {
+    private List<CosechaResumenDto> _rows = new();
+    private bool _cargando = true;
+    private string? _error;
+    protected override async Task OnInitializedAsync() => await Cargar();
+    private async Task Cargar()
+    {
+        _cargando = true; _error = null;
+        try { _rows = (await Mediator.Send(new GetCosechaDashboardQuery())).ToList(); }
+        catch { _error = "No se pudo cargar el tablero de cosecha. Reintentá o contactá al administrador."; }
+        finally { _cargando = false; }
+    }
+}
