@@ -1,6 +1,4 @@
-using GuarinoApp.Application.Common;
 using GuarinoApp.Application.Common.Interfaces;
-using GuarinoApp.Application.Modules.Contaduria.Dtos;
 using GuarinoApp.Application.Modules.Contaduria.Queries.GetProyeccionCaja;
 using MediatR;
 using System.Globalization;
@@ -40,7 +38,7 @@ public sealed class ProyeccionCajaSkill : ISkill
         "entradas", "salidas", "saldo acumulado", "liquidez"
     };
 
-    public IReadOnlyCollection<string> RolesPermitidos => RoleNames.Financieros;
+    public IReadOnlyCollection<string> RolesPermitidos => new[] { "Admin", "Gerencia", "Contador" };
 
     public async Task<SkillOutput> ExecuteAsync(CancellationToken cancellationToken = default)
     {

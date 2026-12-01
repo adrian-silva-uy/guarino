@@ -1,6 +1,4 @@
-using GuarinoApp.Application.Common;
 using GuarinoApp.Application.Common.Interfaces;
-using GuarinoApp.Application.Modules.Proyeccion.Dtos;
 using GuarinoApp.Application.Modules.Proyeccion.Queries.GetComparativaZafraSemanal;
 using MediatR;
 using System.Globalization;
@@ -37,7 +35,7 @@ public sealed class ComparativaZafraSkill : ISkill
         "pallets despachados", "adelantados", "atrasados", "curva", "misma fecha"
     };
 
-    public IReadOnlyCollection<string> RolesPermitidos => RoleNames.Financieros;
+    public IReadOnlyCollection<string> RolesPermitidos => new[] { "Admin", "Gerencia", "Contador" };
 
     public async Task<SkillOutput> ExecuteAsync(CancellationToken cancellationToken = default)
     {

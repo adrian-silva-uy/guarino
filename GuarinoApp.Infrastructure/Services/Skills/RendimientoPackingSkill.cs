@@ -1,6 +1,4 @@
-using GuarinoApp.Application.Common;
 using GuarinoApp.Application.Common.Interfaces;
-using GuarinoApp.Application.Modules.RendimientoPacking.Dtos;
 using GuarinoApp.Application.Modules.RendimientoPacking.Queries.GetRendimientoPacking;
 using MediatR;
 using System.Globalization;
@@ -38,7 +36,7 @@ public sealed class RendimientoPackingSkill : ISkill
         "porcentaje", "variedad", "productor"
     };
 
-    public IReadOnlyCollection<string> RolesPermitidos => RoleNames.Financieros;
+    public IReadOnlyCollection<string> RolesPermitidos => new[] { "Admin", "Gerencia", "Contador" };
 
     public async Task<SkillOutput> ExecuteAsync(CancellationToken cancellationToken = default)
     {

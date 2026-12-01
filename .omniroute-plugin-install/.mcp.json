@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "omniroute": {
+      "type": "http",
+      "headers": {
+        "Authorization": "Bearer ${OMNIROUTE_MCP_KEY}"
+      },
+      "url": "http://localhost:20128/api/mcp/stream"
+    }
+  }
+}

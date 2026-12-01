@@ -40,8 +40,8 @@ public sealed class DistributedCacheService : IDistributedCacheService
         }
 
         // 2. Fallback a memoria
-        if (_memory.TryGetValue(key, out var mem))
-            return (T)mem;
+        if (_memory.TryGetValue(key, out T? mem) && mem is not null)
+            return mem;
 
         return default;
     }
