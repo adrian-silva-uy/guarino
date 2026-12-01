@@ -455,7 +455,7 @@ else
     logger.LogInformation("CORS: Production — solo mismo origen (Cors:AllowedOrigins vacío; peticiones cross-origin bloqueadas).");
 
 // Estado de los reportes de operación (solo para el administrador).
-var notifOpciones = app.Services.GetRequiredService<IOptionsMonitor<NotificacionesOptions>>().CurrentValue;
+   var notifOpciones = app.Services.GetRequiredService<IOptionsMonitor<NotificacionesOptions>>().CurrentValue;
 if (!notifOpciones.Habilitadas)
     logger.LogInformation("Reportes de operación al administrador: deshabilitados (Notificaciones:Habilitadas=false).");
 else if (string.IsNullOrWhiteSpace(notifOpciones.EmailAdmin) || !notifOpciones.EmailAdmin.Contains('@'))
