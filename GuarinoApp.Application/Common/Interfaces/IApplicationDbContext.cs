@@ -32,6 +32,8 @@ namespace GuarinoApp.Application.Common.Interfaces
         DbSet<AppUser> Users { get; }
         DbSet<Role> Roles { get; }
         DbSet<Contacto> Contactos { get; }
+        DbSet<PlanificacionCosecha> PlanificacionesCosecha { get; }
+        DbSet<ObservacionTeledeteccion> ObservacionesTeledeteccion { get; }
         DbSet<CostoDesgloseKg> CostosDesgloseKg { get; }
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
         }
