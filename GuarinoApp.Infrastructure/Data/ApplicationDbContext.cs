@@ -231,6 +231,36 @@ namespace GuarinoApp.Infrastructure.Data
                 eb.Property(l => l.Localidad).HasColumnName("Localidad");
             });
 
+            // --- Planificación de cosecha y teledetección ---
+            modelBuilder.Entity<PlanificacionCosecha>(entity =>
+            {
+                entity.ToTable("PlanificacionesCosecha");
+                entity.HasKey(x => x.Id);
+                entity.Property(x => x.Campania).IsRequired().HasMaxLength(20);
+                entity.Property(x => x.Estado).IsRequired().HasMaxLength(30);
+                entity.Property(x => x.Prioridad).HasMaxLength(20);
+                entity.Property(x => x.FuenteEstimacion).IsRequired().HasMaxLength(40);
+                entity.Property(x => x.KilosEstimados).HasPrecision(18, 2);
+                entity.Property(x => x.ConfianzaEstimacion).HasPrecision(5, 2);
+                entity.HasIndex(x => new { x.LoteId, x.Campania }).IsUnique();
+                entity.HasOne(x => x.Lote).WithMany().HasForeignKey(x => x.LoteId).OnDelete(DeleteBehavior.Restrict);
+            });
+            modelBuilder.Entity<ObservacionTeledeteccion>(entity =>
+            {
+                entity.ToTable("ObservacionesTeledeteccion");
+                entity.HasKey(x => x.Id);
+                entity.Property(x => x.Fuente).IsRequired().HasMaxLength(40);
+                entity.Property(x => x.Indice).IsRequired().HasMaxLength(20);
+                entity.Property(x => x.EstadoValidacion).IsRequired().HasMaxLength(20);
+                entity.Property(x => x.ValorIndice).HasPrecision(10, 5);
+                entity.Property(x => x.CoberturaNubesPorcentaje).HasPrecision(5, 2);
+                entity.Property(x => x.ResolucionMetros).HasPrecision(10, 3);
+                entity.Property(x => x.Confianza).HasPrecision(5, 2);
+                entity.Property(x => x.RecursoUri).HasMaxLength(1000);
+                entity.HasIndex(x => new { x.LoteId, x.CapturadaEnUtc });
+                entity.HasOne(x => x.Lote).WithMany().HasForeignKey(x => x.LoteId).OnDelete(DeleteBehavior.Restrict);
+            });
+
             // --- Usuarios de la aplicación (autenticación local) ---
             modelBuilder.Entity<AppUser>(entity =>
             {
