@@ -187,6 +187,7 @@ namespace GuarinoApp.Infrastructure
             services.AddScoped<ISkill, PalletsSkill>();
             services.AddScoped<ISkill, IndicadoresGerenciaSkill>();
             services.AddScoped<ISkill, ClimaRiesgoSkill>();
+            services.AddScoped<ISkill, CosechaSkill>();
             // Nuevas skills financieras (Contaduría / Gerencia) — puntos 1 al 4 del análisis de Contador Senior
             services.AddScoped<ISkill, CostoDesgloseSkill>();
             services.AddScoped<ISkill, RendimientoPackingSkill>();
