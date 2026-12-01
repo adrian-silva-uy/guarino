@@ -1,0 +1,15 @@
+{
+  "description": "Local schema-compatible OmniRoute plugin marketplace",
+  "owner": {
+    "name": "Local"
+  },
+  "plugins": [
+    {
+      "source": ".",
+      "description": "OmniRoute MCP connection",
+      "name": "omniroute",
+      "version": "1.0.0"
+    }
+  ],
+  "name": "omniroute-local-fixed"
+}

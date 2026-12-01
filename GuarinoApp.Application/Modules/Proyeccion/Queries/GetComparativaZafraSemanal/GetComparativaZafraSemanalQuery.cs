@@ -31,8 +31,8 @@ public class GetComparativaZafraSemanalQueryHandler : IRequestHandler<GetCompara
                 .OrderBy(z => z)
                 .ToListAsync(cancellationToken);
 
-            var zafrasAFiltrar = request.Zafras?.Any() == true
-                ? request.Zafras
+            var zafrasAFiltrar = request.Zafras is { Count: > 0 } zafrasSolicitadas
+                ? zafrasSolicitadas
                 : zafrasDisponibles.Where(z => int.TryParse(z, out _)).Select(int.Parse).ToList();
 
             foreach (var zafra in zafrasAFiltrar)
@@ -61,7 +61,7 @@ public class GetComparativaZafraSemanalQueryHandler : IRequestHandler<GetCompara
                         && p.Fecha.HasValue)
                     .Select(p => new
                     {
-                        Semana = System.Globalization.ISOWeek.GetWeekOfYear(p.Fecha.Value),
+                        Semana = System.Globalization.ISOWeek.GetWeekOfYear(p.Fecha.GetValueOrDefault()),
                         Kg = p.PesoNeto ?? 0m
                     })
                     .ToListAsync(cancellationToken);
