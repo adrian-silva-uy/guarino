@@ -62,7 +62,7 @@ public class GetComparativaZafraSemanalQueryHandler : IRequestHandler<GetCompara
                     .Select(p => new
                     {
                         Semana = System.Globalization.ISOWeek.GetWeekOfYear(p.Fecha.GetValueOrDefault()),
-                        Kg = p.PesoNeto ?? 0m
+                        Kg = p.PesoNeto.GetValueOrDefault()
                     })
                     .ToListAsync(cancellationToken);
 

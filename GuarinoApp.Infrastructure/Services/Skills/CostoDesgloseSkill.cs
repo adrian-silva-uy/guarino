@@ -1,6 +1,5 @@
 using GuarinoApp.Application.Common.Interfaces;
 using GuarinoApp.Application.Modules.CostoDesglose.Queries.GetCostoDesglose;
-using MediatR;
 using System.Globalization;
 
 namespace GuarinoApp.Infrastructure.Services.Skills;
@@ -12,9 +11,9 @@ namespace GuarinoApp.Infrastructure.Services.Skills;
 /// </summary>
 public sealed class CostoDesgloseSkill : ISkill
 {
-    private readonly IMediator _mediator;
+    private readonly MediatR.IMediator _mediator;
 
-    public CostoDesgloseSkill(IMediator mediator) => _mediator = mediator;
+    public CostoDesgloseSkill(MediatR.IMediator mediator) => _mediator = mediator;
 
     public string Name => "costo_desglose_kg";
 

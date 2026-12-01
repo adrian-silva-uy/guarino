@@ -8,7 +8,7 @@ namespace GuarinoApp.Tests;
 
 public sealed class TestAuthenticationHandler : AuthenticationHandler<AuthenticationSchemeOptions>
 {
-    public const string Scheme = "Testing";
+    public new const string Scheme = "Testing";
 
     public TestAuthenticationHandler(
         IOptionsMonitor<AuthenticationSchemeOptions> options,

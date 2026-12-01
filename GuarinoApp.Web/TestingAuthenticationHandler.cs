@@ -7,7 +7,7 @@ namespace GuarinoApp.Web;
 
 internal sealed class TestingAuthenticationHandler : AuthenticationHandler<AuthenticationSchemeOptions>
 {
-    public const string Scheme = "Testing";
+    public new const string Scheme = "Testing";
 
     public TestingAuthenticationHandler(
         IOptionsMonitor<AuthenticationSchemeOptions> options,

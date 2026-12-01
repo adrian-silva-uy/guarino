@@ -1,6 +1,5 @@
 using GuarinoApp.Application.Common.Interfaces;
 using GuarinoApp.Application.Modules.Contaduria.Queries.GetProyeccionCaja;
-using MediatR;
 using System.Globalization;
 
 namespace GuarinoApp.Infrastructure.Services.Skills;
@@ -12,9 +11,9 @@ namespace GuarinoApp.Infrastructure.Services.Skills;
 /// </summary>
 public sealed class ProyeccionCajaSkill : ISkill
 {
-    private readonly IMediator _mediator;
+    private readonly MediatR.IMediator _mediator;
 
-    public ProyeccionCajaSkill(IMediator mediator) => _mediator = mediator;
+    public ProyeccionCajaSkill(MediatR.IMediator mediator) => _mediator = mediator;
 
     public string Name => "proyeccion_caja";
 

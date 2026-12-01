@@ -1,6 +1,5 @@
 using GuarinoApp.Application.Common.Interfaces;
 using GuarinoApp.Application.Modules.RendimientoPacking.Queries.GetRendimientoPacking;
-using MediatR;
 using System.Globalization;
 
 namespace GuarinoApp.Infrastructure.Services.Skills;
@@ -12,9 +11,9 @@ namespace GuarinoApp.Infrastructure.Services.Skills;
 /// </summary>
 public sealed class RendimientoPackingSkill : ISkill
 {
-    private readonly IMediator _mediator;
+    private readonly MediatR.IMediator _mediator;
 
-    public RendimientoPackingSkill(IMediator mediator) => _mediator = mediator;
+    public RendimientoPackingSkill(MediatR.IMediator mediator) => _mediator = mediator;
 
     public string Name => "rendimiento_packing";
 

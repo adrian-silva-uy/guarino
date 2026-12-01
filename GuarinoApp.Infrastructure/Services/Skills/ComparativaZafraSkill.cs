@@ -1,6 +1,5 @@
 using GuarinoApp.Application.Common.Interfaces;
 using GuarinoApp.Application.Modules.Proyeccion.Queries.GetComparativaZafraSemanal;
-using MediatR;
 using System.Globalization;
 
 namespace GuarinoApp.Infrastructure.Services.Skills;
@@ -12,9 +11,9 @@ namespace GuarinoApp.Infrastructure.Services.Skills;
 /// </summary>
 public sealed class ComparativaZafraSkill : ISkill
 {
-    private readonly IMediator _mediator;
+    private readonly MediatR.IMediator _mediator;
 
-    public ComparativaZafraSkill(IMediator mediator) => _mediator = mediator;
+    public ComparativaZafraSkill(MediatR.IMediator mediator) => _mediator = mediator;
 
     public string Name => "comparativa_zafra";
 
