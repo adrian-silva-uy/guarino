@@ -1,9 +1,12 @@
+using GuarinoApp.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
 namespace GuarinoApp.Infrastructure.Migrations;
 
+[DbContext(typeof(ApplicationDbContext))]
 [Migration("20261201190000_AddHarvestManagement")]
 public partial class AddHarvestManagement : Migration
 {
