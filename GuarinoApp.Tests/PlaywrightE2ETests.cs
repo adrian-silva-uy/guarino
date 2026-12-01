@@ -125,20 +125,30 @@ public sealed class PlaywrightE2ETests
 
     private static async Task VerificarAccesoAsync(IPage page, string baseUrl, string ruta, bool permitido)
     {
-        await page.GotoAsync(new Uri(new Uri(baseUrl), ruta.TrimStart('/')).ToString(),
-            new PageGotoOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
-        var denegacion = page.GetByText("No tenés permiso para acceder a esta sección");
+        var url = new Uri(new Uri(baseUrl), ruta.TrimStart('/')).ToString();
+        await page.GotoAsync(url, new PageGotoOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
+
+        var contenidoPrincipal = page.Locator(".mud-main-content");
+        await contenidoPrincipal.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible });
+        await page.WaitForFunctionAsync(
+            "() => (document.querySelector('.mud-main-content')?.innerText || '').trim().length > 0");
+
+        var contenido = (await contenidoPrincipal.InnerTextAsync()).Trim();
+        var esDenegacion = contenido.Contains("permiso", StringComparison.OrdinalIgnoreCase)
+            || contenido.Contains("acceso denegado", StringComparison.OrdinalIgnoreCase)
+            || contenido.Contains("no autorizado", StringComparison.OrdinalIgnoreCase);
+
+        Assert.AreEqual(
+            !permitido,
+            esDenegacion,
+            $"Autorización incorrecta para {ruta}. Permitido esperado: {permitido}. " +
+            $"Contenido renderizado: {contenido}");
+
         if (permitido)
         {
-            await page.Locator(".mud-main-content").WaitForAsync();
-            Assert.AreEqual(0, await denegacion.CountAsync(), $"La ruta permitida {ruta} fue denegada.");
-            Assert.IsTrue((await page.Locator(".mud-main-content").InnerTextAsync()).Trim().Length > 20,
-                $"La ruta permitida {ruta} no renderizó contenido.");
-        }
-        else
-        {
-            await denegacion.WaitForAsync();
-            Assert.IsTrue(await denegacion.IsVisibleAsync(), $"La ruta {ruta} no mostró denegación para el rol actual.");
+            Assert.IsTrue(
+                contenido.Length > 20,
+                $"La ruta permitida {ruta} no renderizó contenido suficiente.");
         }
     }
 
