@@ -11,7 +11,7 @@ public sealed class CosechaResumenDto
     public DateTime? FechaFinEstimada { get; init; }
     public decimal KilosPlanificados { get; init; }
     public decimal KilosCosechados { get; init; }
-    public decimal AvancePorcentaje => KilosPlanificados <= 0 ? 0 : Math.Clamp(KilosCosechados / KilosPlanificados * 100m, 0m, 100m);
+    public decimal AvancePorcentaje => KilosPlanificados <= 0 ? 0 : KilosCosechados / KilosPlanificados * 100m;
     public decimal? UltimoNdvi { get; init; }
     public DateTime? UltimaObservacionUtc { get; init; }
     public string? DiagnosticoTeledeteccion { get; init; }
